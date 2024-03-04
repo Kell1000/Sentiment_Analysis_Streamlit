@@ -22,3 +22,7 @@ def load_data():
     return data_matrix
 
 df = load_data()
+
+st.sidebar.subheader("Show random articles")
+random_Article = st.sidebar.radio("Type", ("Deep Learning", 'Machine Learning', 'negative'))
+st.sidebar.markdown(df.query('airline_sentiment == @random_tweet')[["text"]].sample(n=1).iat[0, 0])
