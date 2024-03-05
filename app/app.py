@@ -26,3 +26,21 @@ df = load_data()
 st.sidebar.subheader("Show random articles")
 random_Article = st.sidebar.radio("Type", ("Deep Learning", 'Machine Learning', 'negative'))
 st.sidebar.markdown(df.query('airline_sentiment == @random_tweet')[["text"]].sample(n=1).iat[0, 0])
+
+
+st.sidebar.markdown("### Number of Tweet By Sentiment")
+select = st.sidebar.selectbox('Visualization Type', ["Histogram", 'Pie Chart'], key = '1')
+sentiment_count = df['airline_sentiment'].value_counts()
+sentiment_count = pd.DataFrame({'Sentiment': sentiment_count.index, "Tweets": sentiment_count.values})
+
+if not st.sidebar.checkbox("Hide", True):
+    st.markdown('### Number of tweets by sentiment')
+    if select =='Histogram':
+        fig = px.bar(sentiment_count, x = 'Sentiment', y = 'Tweets',color = 'Tweets', height= 500)
+        st.plotly_chart(fig)
+
+    else:
+        fig = px.pie(sentiment_count, values= 'Tweets', names= 'Sentiment')
+        st.plotly_chart(fig)
+
+
