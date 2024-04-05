@@ -44,3 +44,15 @@ if not st.sidebar.checkbox("Hide", True):
         st.plotly_chart(fig)
 
 
+st.sidebar.subheader("When and Where are users tweeting from")
+hour = st.sidebar.slider("Hour of day",0, 23)
+modified_data = df[df['tweet_created'].dt.hour == hour]
+
+if not st.sidebar.checkbox("Close", True):
+    st.markdown('### Tweets loactions based on the time')
+    st.markdown("%i tweets between %i:00 and %i:00" % (len(modified_data), hour, (hour+1)%24))
+    st.map(modified_data)
+    if st.sidebar.checkbox("Show raw data", False):
+        st.write(modified_data)
+
+
