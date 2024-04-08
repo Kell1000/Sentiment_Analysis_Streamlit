@@ -56,3 +56,13 @@ if not st.sidebar.checkbox("Close", True):
         st.write(modified_data)
 
 
+st.sidebar.subheader('Breakdown airline tweets by sentimnet')
+choice = st.sidebar.multiselect('Pick airlines', ('US Airways', 'Unitedd', 'American', 'Southwest', 'Delta', 'Virgin America'), key= '0')
+
+
+if len(choice) >0:
+    choice_data  = df[df.airline.isin(choice)]
+    fig_choice = px.histogram(choice_data, x = 'airline', y = 'airline_sentiment', histfunc = 'count', color = 'airline_sentiment', facet_col = 'airline_sentiment', labels = {'airline_sentiment': 'tweets'}, height = 600, width= 800)
+    st.plotly_chart(fig_choice)
+
+
