@@ -1,0 +1,14 @@
+# Full dataset and files built from it (python -m scripts.prepare_data)
+data/*.csv
+data/*.part
+data/papers.parquet
+data/topics.json
+# The small sample in data/sample/ is versioned
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.env
