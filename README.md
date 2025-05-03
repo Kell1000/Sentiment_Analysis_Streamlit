@@ -1,51 +1,68 @@
-# *Web Dashboard For Sentiment Analysis* 
-![WebDashboard0](images/i0.png)
-![WebDashboard1](images/i1.png)
-![WebDashboard2](images/i2.png)
-![WebDashboard3](images/i3.png)
+# ML arXiv Papers Explorer
 
+An interactive Streamlit dashboard to explore **112,569 machine-learning paper abstracts from arXiv**: which topics they cover, the tone they are written in, the words they use, and a search engine over titles and abstracts.
 
-### Set up guide
-> First Get the repository files Downloading or Clonning the repository
-> Now open the folder using any ide or editor and select python. Now navigate to console and type
+![Overview](images/overview.png)
+
+## Features
+
+| Tab | What it shows |
+| :--- | :--- |
+| **Overview** | Number of papers per topic and the distribution of abstract lengths |
+| **Topics** | The 12 topics found in the corpus, the terms that define each one, and example papers |
+| **Tone** | Sentiment score of every abstract (positive, neutral, negative), tone by topic, and the most positive and negative abstracts |
+| **Keywords** | Most frequent words and two-word phrases, a word cloud, and a comparison of how many papers mention given terms |
+| **Search** | Papers ranked by similarity to a free-text query, with a link to find each one on arXiv |
+
+The sidebar filters (topic, tone, abstract length, words in the title) apply to every tab.
+
+| Topics | Tone |
+| :---: | :---: |
+| ![Topics](images/topics.png) | ![Tone](images/tone.png) |
+| **Keywords** | **Search** |
+| ![Keywords](images/keywords.png) | ![Search](images/search.png) |
+
+## How it works
+
+1. **Data**: the CSV is downloaded from a pinned revision on Hugging Face, then titles and abstracts are cleaned (whitespace normalised, empty rows and duplicates removed).
+2. **Tone**: each abstract gets a [VADER](https://github.com/cjhutto/vaderSentiment) compound score from −1 to +1; scores of at least +0.05 count as positive and at most −0.05 as negative.
+3. **Topics**: a TF-IDF matrix of titles and abstracts is factorised with NMF into 12 topics; each paper is assigned its strongest topic, and each topic is named after its three most important distinct terms.
+4. **Search**: TF-IDF vectors with one- and two-word terms, ranked by cosine similarity.
+
+Steps 1 to 3 run once, in `scripts/prepare_data.py`, and are saved to `data/papers.parquet`. The dashboard only reads that file, so it starts quickly.
+
+> Scientific abstracts are written in a neutral register, so the tone score mostly reflects words such as *improve* or *outperform* versus *fail* or *limitation*. 80% of abstracts score as positive.
+
+## Quick start
+
 ```bash
+pip install -r requirements.txt
 streamlit run app/app.py
 ```
-> It will open in localhost server. Now you can use it easily.
 
-### Customize Heading and Title of your Task
-```python
-t.title("Sentiment Analysis Tweets About US Airlines")
-st.sidebar.title("Sentiment Analysis Tweets About US Airlines")
-st.markdown(" This Application is a streamlit Dashboard to analyze Sentiment of Airlines Tweets in US 🐦")
-st.sidebar.markdown(" This Application is a streamlit Dashboard to analyze Sentiment of Airlines Tweets in US 🐦")
+The repository includes a 3,000-paper sample (`data/sample/`), so the dashboard runs straight away. To use the full dataset (a 140 MB download, then about 3 minutes of processing):
 
-```
-Change the title,sidebar title,markdown and sidebar markdown according to your project.
-
-### Environment 
-Make sure you have all necessery python library installed. For this projects you need 
-* Numpy
-* Pandas
-* Streamlit
-* Plotly
-* Matplotlib
-* Scikit-learn
-  
-if you don't have these libraries go to python or anaconda prompt and paste these:
 ```bash
-pip install numpy
-pip install pandas
-pip install streamlit
-pip install plotly
-pip install matplotlib
-pip install sklearn
+python -m scripts.prepare_data
 ```
 
+Other options: `--csv path/to/ML-Arxiv-Papers.csv` to use a local copy, `--topics 15` to change the number of topics, `--sample 3000` to rebuild the sample.
 
+## Project structure
 
-### Get touch with Me
-Connect- [Linkedin](https://linkedin.com/in/rakibhhridoy) <br>
-Website- [RakibHHridoy](https://rakibhhridoy.github.io)
+```
+app/app.py                 Streamlit dashboard
+explorer/data.py           download, cleaning, tone and topic model
+explorer/analysis.py       search, keyword counts, term comparison
+scripts/prepare_data.py    builds data/papers.parquet and data/topics.json
+data/sample/               3,000-paper sample used when the full data is absent
+tests/                     unit tests and a dashboard smoke test
+```
 
+## Tests
 
+```bash
+pip install -r requirements-dev.txt
+pytest
+ruff check .
+```
