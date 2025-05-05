@@ -66,3 +66,12 @@ pip install -r requirements-dev.txt
 pytest
 ruff check .
 ```
+
+## Data and acknowledgements
+
+- Dataset: [ML-ArXiv-Papers](https://huggingface.co/datasets/CShorten/ML-ArXiv-Papers), published on Hugging Face by [CShorten](https://huggingface.co/CShorten).
+- The first version of this dashboard started from a Streamlit sentiment-dashboard template by [Rakib H. Hridoy](https://www.linkedin.com/in/rakibhhridoy).
+
+## Author
+
+**Omar Kella** · [LinkedIn](https://www.linkedin.com/in/omar-kella/) · [GitHub](https://github.com/Kell1000)
