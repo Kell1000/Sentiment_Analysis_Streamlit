@@ -40,12 +40,17 @@ def build_search_index(df: pd.DataFrame) -> SearchIndex:
     return SearchIndex(vectorizer, matrix, df["paper_id"].to_numpy())
 
 
-def search(index: SearchIndex, query: str, k: int = 10) -> pd.DataFrame:
-    """Top-k papers by cosine similarity to the query (TF-IDF vectors are L2-normalised)."""
+def search(index: SearchIndex, query: str, k: int = 10, allowed_ids: np.ndarray | None = None) -> pd.DataFrame:
+    """Top-k papers by cosine similarity to the query (TF-IDF vectors are L2-normalised).
+
+    `allowed_ids` limits the search to these papers, before the k best are picked.
+    """
     query = query.strip()
     if not query:
         return pd.DataFrame(columns=["paper_id", "score"])
     scores = (index.matrix @ index.vectorizer.transform([query]).T).toarray().ravel()
+    if allowed_ids is not None:
+        scores = np.where(np.isin(index.paper_ids, allowed_ids), scores, 0)
     top = np.argsort(scores)[::-1][:k]
     top = top[scores[top] > 0]
     return pd.DataFrame({"paper_id": index.paper_ids[top], "score": scores[top].round(4)})

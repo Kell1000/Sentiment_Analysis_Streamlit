@@ -73,6 +73,15 @@ def test_search_ranks_the_matching_paper_first(papers):
     assert analysis.search(index, "   ").empty
 
 
+def test_search_filters_before_keeping_the_best(papers):
+    index = analysis.build_search_index(papers)
+    query = "graph neural networks language"
+    language = papers.loc[papers["title"] == "Language model pretraining", "paper_id"].to_numpy()
+    assert language[0] not in analysis.search(index, query, k=1)["paper_id"].tolist()
+    assert analysis.search(index, query, k=1, allowed_ids=language)["paper_id"].tolist() == language.tolist()
+    assert analysis.search(index, query, allowed_ids=[]).empty
+
+
 def test_top_terms_counts_papers_not_occurrences(papers):
     top = analysis.top_terms(analysis.paper_texts(papers), n=50)
     counts = dict(zip(top["term"], top["papers"]))
@@ -91,11 +100,29 @@ def test_arxiv_search_url_is_encoded():
     assert analysis.arxiv_search_url("A & B?") == "https://arxiv.org/search/?query=A+%26+B%3F&searchtype=title"
 
 
-def test_dashboard_renders_with_the_sample():
+@pytest.fixture
+def dashboard(monkeypatch):
     from streamlit.testing.v1 import AppTest
 
-    at = AppTest.from_file("../app/app.py", default_timeout=120).run()
-    assert not at.exception
-    assert [t.label for t in at.tabs] == ["Overview", "Topics", "Tone", "Keywords", "Search"]
-    at.text_input[1].set_value("neural network").run()
-    assert not at.exception
+    # Always the sample, even when the full dataset has been prepared on this machine.
+    monkeypatch.setattr(data, "PROCESSED_PATH", data.DATA_DIR / "absent.parquet")
+    return AppTest.from_file("../app/app.py", default_timeout=120).run()
+
+
+def test_dashboard_renders_with_the_sample(dashboard):
+    assert not dashboard.exception
+    assert [t.label for t in dashboard.tabs] == ["Overview", "Topics", "Tone", "Keywords", "Search"]
+    dashboard.text_input[1].set_value("neural network").run()
+    assert not dashboard.exception
+
+
+def test_dashboard_search_respects_the_topic_filter(dashboard):
+    topics = data.load_topics(data.SAMPLE_TOPICS_PATH)
+    search_box = next(box for box in dashboard.text_input if box.label == "Search titles and abstracts")
+    search_box.set_value("graph neural networks")
+    for word in ("language", "image", "federated"):
+        topic = next(t for t in topics if word in t.terms)
+        dashboard.sidebar.multiselect[0].set_value([topic.id]).run()
+        assert not dashboard.exception
+        found = [m.value for m in dashboard.markdown if "Relevance" in m.value]
+        assert len(found) == 10 and all(topic.label in text for text in found)

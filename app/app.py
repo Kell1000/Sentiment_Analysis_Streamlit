@@ -216,8 +216,8 @@ with search_tab:
     query = st.text_input("Search titles and abstracts", placeholder="e.g. graph neural networks for molecules")
     if query.strip():
         index = search_index(papers, len(papers))
-        hits = analysis.search(index, query, k=50)
-        results = hits.merge(view, on="paper_id").head(10)
+        hits = analysis.search(index, query, k=10, allowed_ids=view["paper_id"].to_numpy())
+        results = hits.merge(view, on="paper_id")
         if results.empty:
             st.write("No matching paper with the current filters.")
         for _, row in results.iterrows():
