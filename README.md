@@ -70,7 +70,13 @@ ruff check .
 ## Data and acknowledgements
 
 - Dataset: [ML-ArXiv-Papers](https://huggingface.co/datasets/CShorten/ML-ArXiv-Papers), published on Hugging Face by [CShorten](https://huggingface.co/CShorten).
-- The first version of this dashboard started from a Streamlit sentiment-dashboard template by [Rakib H. Hridoy](https://www.linkedin.com/in/rakibhhridoy).
+- The first version of this dashboard started from [a Streamlit template](https://github.com/rakibhhridoy/SentimentAnalysisInDashboard-WebApp) by [Rakib H. Hridoy](https://www.linkedin.com/in/rakibhhridoy), which has no licence file. The current version no longer contains its code or images, but the first commits of this repository do.
+
+## License
+
+The code has no open-source license yet.
+
+The sample data in `data/sample/` has its own terms: see [its notice](data/sample/NOTICE.md).
 
 ## Author
 
