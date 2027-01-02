@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Omar Kella
+# SPDX-License-Identifier: MIT
+
 """Text analysis used by the dashboard: search, keyword counts and term comparison."""
 
 from __future__ import annotations

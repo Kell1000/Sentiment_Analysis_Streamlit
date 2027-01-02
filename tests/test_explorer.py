@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Omar Kella
+# SPDX-License-Identifier: MIT
+
 import pandas as pd
 import pytest
 

@@ -74,9 +74,22 @@ ruff check .
 
 ## License
 
-The code has no open-source license yet.
+Only these source files are under the [MIT License](LICENSES/MIT.txt), Copyright (c) 2026 Omar Kella:
 
-The sample data in `data/sample/` has its own terms: see [its notice](data/sample/NOTICE.md).
+- `app/app.py`
+- `explorer/analysis.py`
+- `explorer/data.py`
+- `scripts/prepare_data.py`
+- `tests/test_explorer.py`
+
+Each one carries an SPDX license header. The MIT License covers them from the commit that added it, not in earlier commits. No other file in this repository is under the MIT License.
+
+**Third-party data** keeps its own licenses:
+
+- **ML-ArXiv-Papers**, sampled in `data/sample/`: [Academic Free License 3.0](LICENSES/AFL-3.0.txt)
+- **arXiv titles and abstracts:** [CC0 1.0](LICENSES/CC0-1.0.txt)
+
+See [the data notice](data/sample/NOTICE.md) for the changes made to the sample.
 
 ## Author
 
