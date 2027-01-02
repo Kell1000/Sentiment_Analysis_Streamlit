@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Omar Kella
+# SPDX-License-Identifier: MIT
+
 """Download, clean and enrich the ML-ArXiv-Papers dataset.
 
 Pipeline: raw CSV (title, abstract) -> cleaned table -> enriched table with

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Omar Kella
+# SPDX-License-Identifier: MIT
+
 """ML arXiv Papers Explorer: topics, tone and search over machine-learning abstracts.
 
 Run from the project root:  streamlit run app/app.py

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Omar Kella
+# SPDX-License-Identifier: MIT
+
 """Download the ML-ArXiv-Papers dataset and build the files the dashboard reads.
 
 Usage (from the project root):
